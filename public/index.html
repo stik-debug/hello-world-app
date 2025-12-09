@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS Tool Platform</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <h1>💼 SaaS Platform</h1>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#home" onclick="showPage('home')">Home</a></li>
+          <li><a href="#pricing" onclick="showPage('pricing')">Pricing</a></li>
+          <li><a href="#dashboard" onclick="showDashboard()" id="dashboardLink" style="display:none;">Dashboard</a></li>
+          <li><a href="#" onclick="logout()" id="logoutBtn" style="display:none;">Logout</a></li>
+          <li><a href="#auth" onclick="showPage('auth')" id="authLink">Login / Register</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page">
+      <div class="hero">
+        <h2>Welcome to Our Niche SaaS Platform</h2>
+        <p>Powerful tools designed for professionals. Start free, upgrade when you're ready.</p>
+        <button onclick="showPage('pricing')" class="btn btn-primary">View Pricing</button>
+      </div>
+      
+      <div class="features">
+        <h3>Our Tools</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4>🔍 Text Analysis</h4>
+            <p>Advanced text analysis including sentiment, readability, and word statistics.</p>
+          </div>
+          <div class="feature-card">
+            <h4>📊 Data Processing</h4>
+            <p>Transform and process large datasets with ease.</p>
+          </div>
+          <div class="feature-card">
+            <h4>✨ Content Generation</h4>
+            <p>Generate content ideas, summaries, and more with AI assistance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing Page -->
+    <div id="pricing" class="page" style="display:none;">
+      <h2>Simple, Transparent Pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <ul class="features-list">
+            <li>✗ No tool access</li>
+            <li>✗ Limited features</li>
+            <li>Community support</li>
+          </ul>
+          <button class="btn btn-secondary" onclick="showPage('auth')">Get Started</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <h3>Starter</h3>
+          <p class="price">$29<span>/month</span></p>
+          <ul class="features-list">
+            <li>✓ 10 API calls/month</li>
+            <li>✓ All basic tools</li>
+            <li>✓ Email support</li>
+          </ul>
+          <button class="btn btn-primary" onclick="subscribeToPlan('starter')">Subscribe</button>
+        </div>
+
+        <div class="pricing-card">
+          <h3>Pro</h3>
+          <p class="price">$79<span>/month</span></p>
+          <ul class="features-list">
+            <li>✓ 100 API calls/month</li>
+            <li>✓ Advanced analytics</li>
+            <li>✓ Priority support</li>
+          </ul>
+          <button class="btn btn-primary" onclick="subscribeToPlan('pro')">Subscribe</button>
+        </div>
+
+        <div class="pricing-card">
+          <h3>Enterprise</h3>
+          <p class="price">$199<span>/month</span></p>
+          <ul class="features-list">
+            <li>✓ Unlimited API calls</li>
+            <li>✓ Custom integration</li>
+            <li>✓ Dedicated support</li>
+          </ul>
+          <button class="btn btn-primary" onclick="subscribeToPlan('enterprise')">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Page -->
+    <div id="auth" class="page" style="display:none;">
+      <div class="auth-container">
+        <div class="auth-box">
+          <h2>Login</h2>
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+          <p>Don't have an account? <a href="#" onclick="toggleAuthForm()">Register</a></p>
+        </div>
+
+        <div class="auth-box" id="registerBox" style="display:none;">
+          <h2>Register</h2>
+          <form id="registerForm" onsubmit="handleRegister(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password (min 6 chars)" required>
+            <button type="submit" class="btn btn-primary">Register</button>
+          </form>
+          <p>Already have an account? <a href="#" onclick="toggleAuthForm()">Login</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page" style="display:none;">
+      <h2>Dashboard</h2>
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3>Your Plan</h3>
+          <p id="planName" class="plan-badge">Free</p>
+          <button onclick="showPage('pricing')" class="btn btn-secondary">Upgrade</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Usage This Month</h3>
+          <div class="usage-bar">
+            <div id="usageBar" class="usage-fill" style="width: 0%"></div>
+          </div>
+          <p id="usageText">0 / 0 calls</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Quick Tools</h3>
+          <button onclick="showPage('tool')" class="btn btn-primary">Use Text Analysis Tool</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Account</h3>
+          <p id="userEmail">user@example.com</p>
+          <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool Page -->
+    <div id="tool" class="page" style="display:none;">
+      <h2>Text Analysis Tool</h2>
+      <div class="tool-container">
+        <textarea id="textInput" placeholder="Enter text to analyze..." rows="10"></textarea>
+        <button onclick="analyzeTool()" class="btn btn-primary">Analyze Text</button>
+        
+        <div id="toolResult" style="display:none;">
+          <h3>Analysis Results</h3>
+          <div class="result-grid">
+            <div class="result-item">
+              <p class="label">Word Count</p>
+              <p id="resultWordCount" class="value">0</p>
+            </div>
+            <div class="result-item">
+              <p class="label">Character Count</p>
+              <p id="resultCharCount" class="value">0</p>
+            </div>
+            <div class="result-item">
+              <p class="label">Sentences</p>
+              <p id="resultSentences" class="value">0</p>
+            </div>
+            <div class="result-item">
+              <p class="label">Avg Words/Sentence</p>
+              <p id="resultAvgWords" class="value">0</p>
+            </div>
+            <div class="result-item">
+              <p class="label">Readability Score</p>
+              <p id="resultReadability" class="value">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button onclick="showPage('dashboard')" class="btn btn-secondary">Back to Dashboard</button>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <span class="close" onclick="closePaymentModal()">&times;</span>
+        <h2>Complete Your Subscription</h2>
+        <form id="paymentForm">
+          <div id="card-element"></div>
+          <input type="hidden" id="planIdInput">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
